@@ -1,0 +1,128 @@
+import { Bars, FlipCard, Grid100, Reveal, Timeline, WhoImg } from '../components/charts'
+import { ChapterBand, Scene } from '../components/parts'
+import { SharedNeeds } from '../components/SharedNeeds'
+import { ch0 } from '../data/numbers'
+import { FieldMap } from '../components/FieldMap'
+
+// 0장. 배경 (일곱 장면)
+// 문장은 구성안 문서의 '장면별 전문'에서 확정된 것만 옮깁니다. 여기서 고쳐 쓰지 않습니다.
+// 맨 처음 그림에 나온 관람약자 인물들이 리포트 끝까지 이어서 나옵니다.
+// 그 가운데 시니어 인물이 6번 장면에서 앞으로 나오고, 1장부터 장 사이의 말을 맡습니다.
+// 현장 12대는 지도로 보여 줍니다(12/17 Rom). 자세한 규칙은 components/FieldMap.tsx 머리말에 있습니다.
+// 제안서 24쪽 표: 이미 있는 말들의 공식 정의 (원문 그대로)
+const termDefs = [
+  {
+    term: '교통약자',
+    def: '신체적·정신적 장애, 고령, 임신, 영유아 동반 등으로 이동에 불편을 느끼는 사람',
+    kind: '법적 정의',
+    src: '교통약자의 이동편의 증진법',
+  },
+  { term: '이동약자', def: '이동 능력 또는 접근성이 제한된 사람', kind: '비법적 / 준공식 개념', src: '국토교통부 및 지자체 정책 문서' },
+  {
+    term: '시각약자',
+    def: '시각 기능 저하로 정보 인지 및 접근에 어려움이 있는 사람',
+    kind: '비법적 / 준공식 개념',
+    src: '한국장애인고용공단 웹접근성 관련 자료, 국회도서관 웹접근성 연구자료',
+  },
+  {
+    term: '디지털 취약계층',
+    def: '디지털 기술에 대한 접근·이용·활용 능력이 부족하여 정보격차를 겪는 계층',
+    kind: '정책/연구 기반 정의',
+    src: '한국정보화진흥원(NIA)의 디지털 권리/포용 정책 보고서, 보건사회연구원 보고서',
+  },
+]
+
+export function Chapter0() {
+  return (
+    <article className="chapter chapter--first" id="ch0">
+      {/* 1. 시작한 질문 */}
+      <section className="opening">
+        <Reveal>
+          <p className="opening__q">왜 부모님과 패스트푸드점에 가면 자식이 키오스크 주문을 대신해야 할까요?</p>
+        </Reveal>
+        <Reveal delay={300}>
+          <p className="opening__q">왜 어떤 시니어는 공공 문화예술 공간을 '젊은 사람들이나 가는 곳'이라 여길까요?</p>
+        </Reveal>
+      </section>
+
+      {/* 2. 표지 */}
+      <section className="cover">
+        <p className="cover__lead">이 질문에서 '모두의 키오스크'가 시작됐어요.</p>
+        <div className="cover__title">
+          <h1>모두의 키오스크</h1>
+          <p className="cover__sub">포용적 관점의 키오스크 UXUI</p>
+        </div>
+        <img
+          className="cover__art"
+          src={`${import.meta.env.BASE_URL}img/crowd-all.webp`}
+          alt="할머니와 할아버지, 휠체어 사용자, 어린이, 여행객, 청각 장애가 있는 사람, 시각 장애가 있는 사람이 나란히 서 있다."
+          width={1150}
+          height={572}
+        />
+      </section>
+
+      <ChapterBand num="0" title="배경" />
+
+      {/* 3. 관람약자라는 말: 한 화면에 한 가지씩 */}
+      <section className="beats">
+        <Reveal className="beat">
+          <p>불편을 겪는 분들을 부르는 말은 이미 여럿 있어요.</p>
+          {/* 12/17 Rom: 해시태그 줄과 정의 목록을 말 하나에 카드 한 장으로 합침 */}
+          <ul className="termcards" aria-label="이미 있는 말들의 정의">
+            {termDefs.map((t) => (
+              <li key={t.term} className="termcard">
+                <p className="termcard__name">#{t.term.replace(/\s/g, '')}</p>
+                <p className="termcard__def">{t.def}</p>
+                <p className="termcard__src">
+                  {t.kind} · {t.src}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal className="beat beat--pair">
+          <p>그런데 이 말들에는 문화예술 공간에서 관람할 때 겪는 어려움이 담기지 않았어요.</p>
+          <p className="keyword keyword--big">
+            그래서 저희는 <strong>'관람약자'</strong>라는 말을 만들었어요.
+          </p>
+          <p className="beat__def">관람약자는 문화예술 공간에서 관람할 때 키오스크, QR코드, 미디어 월 같은 디지털 기기를 사용하기 어려운 분들이에요.</p>
+        </Reveal>
+      </section>
+
+      {/* 4. 관람약자의 어려움 */}
+      <Scene>
+        <h3>같은 관람약자라도 불편을 겪는 이유는 사람마다 달라요.</h3>
+        <div className="flips">
+          <FlipCard who="장·노년층">
+            작은 글씨나 빨리 넘어가는 화면의 글은 읽기 어려워요. 흐릿한 색의 버튼은 찾지 못하겠어요.
+          </FlipCard>
+          <FlipCard who="외국인">
+            모든 곳에서 원하는 언어를 고를 수 있으면 좋겠어요. 영어로 된 버튼은 디자인이 어색해요.
+          </FlipCard>
+          <FlipCard who="청각 장애">수어 영상으로 설명해 주는 전시가 너무 적어요.</FlipCard>
+          <FlipCard who="어린이">어려운 말이 많아서 무슨 뜻인지 모르겠어요.</FlipCard>
+          <FlipCard who="시각약자">손으로 만져 볼 수 있는 전시물이 너무 적어요.</FlipCard>
+          <FlipCard who="휠체어 사용자">휠체어가 들어갈 공간이 넉넉하지 않아요.</FlipCard>
+        </div>
+      </Scene>
+
+      {/* 5. 현장은 그대로 */}
+      <Scene>
+        <p className="linked">키오스크를 누구나 편리하게 사용할 수 있도록 제도적인 노력도 꾸준히 이어지고 있어요.</p>
+        <Timeline
+          items={[
+            { when: '2025년 3월', what: '키오스크 운영자 편의 제공 의무' },
+            { when: '2026년 1월 22일', what: '디지털포용법 시행' },
+            {
+              when: '2026년 1월 28일',
+              what: '배리어프리 키오스크 의무화 전면 시행',
+              // 12/17 Rom: 배리어프리 뜻풀이를 이 항목 바로 아래 각주로. 각주는 합니다체
+              note: "배리어프리(barrier-free)는 '장벽이 없다'는 뜻입니다. 화면 높이를 낮추거나 글자를 키울 수 있는 키오스크처럼, 나이가 많거나 장애가 있어도 누구나 사용할 수 있게 만든 것을 말합니다.",
+            },
+          ]}
+        />
+      </Scene>
+
+    </article>
+  )
+}
